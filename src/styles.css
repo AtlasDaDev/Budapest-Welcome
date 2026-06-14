@@ -1,0 +1,268 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+
+  --font-display: "Cormorant Garamond", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.12 0.015 260); /* darker base */
+  --foreground: oklch(0.92 0.01 90);
+
+  --ink: oklch(0.10 0.015 260);
+  --ink-2: oklch(0.16 0.02 260);
+
+  --card: oklch(0.18 0.02 260);
+  --card-foreground: oklch(0.92 0.01 90);
+
+  --popover: oklch(0.18 0.02 260);
+  --popover-foreground: oklch(0.92 0.01 90);
+
+  --primary: oklch(0.78 0.13 85);
+  --primary-foreground: oklch(0.10 0.015 260);
+
+  --secondary: oklch(0.22 0.02 260);
+  --secondary-foreground: oklch(0.92 0.01 90);
+
+  --muted: oklch(0.22 0.02 260);
+  --muted-foreground: oklch(0.65 0.02 90);
+
+  --accent: oklch(0.78 0.13 85);
+  --accent-foreground: oklch(0.10 0.015 260);
+
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.98 0.01 90);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.78 0.13 85);
+
+  --gold: oklch(0.78 0.13 85);
+  --gold-soft: oklch(0.85 0.10 85);
+}
+
+/* =========================
+   BASE
+========================= */
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  /* =========================
+     ULTRA-RESTRAINED AMBIENT LIGHT
+     (edge-only, no mid-screen glow)
+  ========================= */
+
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    inset: -70%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(160px);
+    opacity: 0.18; /* very subtle */
+    transform: translateZ(0);
+  }
+
+  /* gold accent (top-left corner only) */
+  body::before {
+    background:
+      radial-gradient(circle at 8% 6%, rgba(201,168,76,0.08), transparent 65%);
+    animation: float-orb 32s ease-in-out infinite;
+  }
+
+  /* cool accent (far top-right corner only) */
+  body::after {
+    background:
+      radial-gradient(circle at 95% 8%, rgba(120,140,255,0.05), transparent 70%);
+    animation: float-orb 38s ease-in-out infinite reverse;
+  }
+
+  /* ensure content is above ambient layer */
+  #root, main {
+    position: relative;
+    z-index: 1;
+  }
+
+  section {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* optional: subtle deep vignette (adds depth without brightness) */
+  body {
+    box-shadow:
+      inset 0 0 300px rgba(0,0,0,0.45),
+      inset 0 0 900px rgba(0,0,0,0.65);
+  }
+
+  /* custom cursor */
+  @media (pointer: fine) {
+    html, body {
+      cursor: none;
+    }
+
+    a, button, [role="button"], input, select, textarea, label, summary, details {
+      cursor: none;
+    }
+  }
+}
+
+/* =========================
+   CURSOR
+========================= */
+
+.bw-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #c9a84c;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate3d(-100px,-100px,0);
+  mix-blend-mode: difference;
+}
+
+.bw-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid rgba(201,168,76,0.55);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate3d(-100px,-100px,0);
+  transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  backdrop-filter: blur(2px);
+}
+
+.bw-cursor-ring.is-hover {
+  width: 56px;
+  height: 56px;
+  border-color: rgba(201,168,76,0.9);
+  background: rgba(201,168,76,0.08);
+}
+
+/* =========================
+   UTILITIES
+========================= */
+
+@utility glass {
+  background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+@utility glass-strong {
+  background: linear-gradient(135deg, rgba(10,14,26,0.75), rgba(10,14,26,0.55));
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(201,168,76,0.18);
+}
+
+@utility gold-text {
+  background: linear-gradient(135deg, #e6c97a 0%, #c9a84c 40%, #f3dca0 70%, #c9a84c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glow-gold {
+  box-shadow:
+    0 0 0 1px rgba(201,168,76,0.35),
+    0 0 40px -5px rgba(201,168,76,0.55),
+    0 0 80px -20px rgba(201,168,76,0.4);
+}
+
+@utility hairline {
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.6), transparent);
+  height: 1px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes float-orb {
+  0%,100% { transform: translate(0,0) scale(1); }
+  50% { transform: translate(20px,-30px) scale(1.05); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.orb {
+  animation: float-orb 14s ease-in-out infinite;
+}
